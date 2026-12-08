@@ -1,0 +1,100 @@
+{
+  "audit": "single_final_sealed_oos",
+  "timestamp_utc": "2026-12-08T12:48:32.640061+00:00",
+  "strategy_version": "v002",
+  "strategy_code_hash": "sha256:743b5e149c1d1ea6b36bea0e76d0a9c9e2ce3a4d7bee6f4f3bf2214aadefb34e",
+  "sealed_base_hash": "sha256:991ef45a995c10e1de43606035ce85937b88211d400768e9679c7aace8b0056c",
+  "sealed_v3_hash": "sha256:2d34cb40819413a7e1b9aa6b64aecd6107405c133598c64b3dd32f47c3ce8a99",
+  "leverage": 1.0,
+  "score_start_exclusive_utc": "2026-09-24T21:00:00+00:00",
+  "warmup": {
+    "source": "development_v3_only",
+    "rows": 150,
+    "last_timestamp_utc": "2026-09-24T21:00:00+00:00"
+  },
+  "position_initialization": "Both strategies receive identical 150-bar dev warmup. simulate_slice starts flat on OOS bar zero and applies the locked one-bar delay. If a strategy is already open at the cutoff, that inherited signal is suppressed until it returns flat; no pre-cutoff PnL or position is carried into OOS metrics.",
+  "strategies": {
+    "v001": {
+      "strategy_version": "v001",
+      "strategy_name": "donchian_120_48_ls_volscale_tv16_cap80",
+      "strategy_code_hash": "sha256:7aa34b0515a7d9a847abe6ad75608a4eb28512cb0a7f29d9da36b681f32f2e74",
+      "metrics": {
+        "split": "sealed_oos",
+        "total_return_pct": 1.3392359025544032,
+        "sharpe_ratio": 0.6691165235351041,
+        "max_drawdown_pct": -5.570005386089393,
+        "profit_factor": 1.0333416891888167,
+        "trade_count": 12,
+        "liquidated": false,
+        "long_net_pnl_pct": -2.5291650828161467,
+        "short_net_pnl_pct": 3.976328989832309,
+        "time_in_market_pct": 46.917808219178085,
+        "top5_trade_pnl_pct": 8.483509361934734,
+        "top5_trade_concentration_pct": 99.81422682792142
+      },
+      "stress_2x_cost_metrics": {
+        "split": "sealed_oos_2x_cost_stress",
+        "total_return_pct": 0.18253550928315487,
+        "sharpe_ratio": 0.1381062072310261,
+        "max_drawdown_pct": -5.811350285268298,
+        "profit_factor": 1.0067626824733713,
+        "trade_count": 12,
+        "liquidated": false,
+        "long_net_pnl_pct": -2.985697895837801,
+        "short_net_pnl_pct": 3.2866784874922694,
+        "time_in_market_pct": 46.917808219178085,
+        "top5_trade_pnl_pct": 8.052834809577039,
+        "top5_trade_concentration_pct": 100.0
+      }
+    },
+    "v002": {
+      "strategy_version": "v002",
+      "strategy_name": "v3_probe_corr_dampen",
+      "strategy_code_hash": "sha256:743b5e149c1d1ea6b36bea0e76d0a9c9e2ce3a4d7bee6f4f3bf2214aadefb34e",
+      "metrics": {
+        "split": "sealed_oos",
+        "total_return_pct": 0.12668745649686564,
+        "sharpe_ratio": 0.12404857986476271,
+        "max_drawdown_pct": -4.2288644382710645,
+        "profit_factor": 1.0061106878150676,
+        "trade_count": 12,
+        "liquidated": false,
+        "long_net_pnl_pct": -1.9241059998493275,
+        "short_net_pnl_pct": 2.102189568795587,
+        "time_in_market_pct": 46.917808219178085,
+        "top5_trade_pnl_pct": 5.4881589948765015,
+        "top5_trade_concentration_pct": 99.84201515224147
+      },
+      "stress_2x_cost_metrics": {
+        "split": "sealed_oos_2x_cost_stress",
+        "total_return_pct": -0.716410970814596,
+        "sharpe_ratio": -0.4596508459620591,
+        "max_drawdown_pct": -4.4253167892372405,
+        "profit_factor": 0.9777569558757251,
+        "trade_count": 12,
+        "liquidated": false,
+        "long_net_pnl_pct": -2.2901709092534057,
+        "short_net_pnl_pct": 1.6236969005993105,
+        "time_in_market_pct": 46.917808219178085,
+        "top5_trade_pnl_pct": 5.188023179374253,
+        "top5_trade_concentration_pct": 100.0
+      }
+    }
+  },
+  "promotion_rule": {
+    "v002_oos_sharpe_strictly_above": 0.5,
+    "v002_2x_cost_sharpe_strictly_above": 0.0,
+    "v002_oos_max_drawdown_strictly_above_pct": -15.0,
+    "v002_sharpe_at_least_v001": true,
+    "v002_drawdown_no_worse_than_v001": true
+  },
+  "gates": {
+    "v002_oos_sharpe_gt_0_50": false,
+    "v002_2x_cost_sharpe_positive": false,
+    "v002_oos_max_drawdown_above_minus_15_pct": true,
+    "v002_sharpe_at_least_v001": false,
+    "v002_drawdown_no_worse_than_v001": true
+  },
+  "passed_all_gates": false,
+  "registry_updated": false
+}
